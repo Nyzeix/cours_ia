@@ -94,3 +94,7 @@ Ici, les réponses des rangs 3 et 4 diffèrent.
 ### 3.2.2 Rag Revision
 
 On s'aperçoit que la recherche avec une faute de frappe (MLflwo au lieu de MLflow), et en anglais ("experiment ttracking") fait que la réponse est vide, rien n'est trouvé.
+
+### 3.2.3 Function calling
+
+Le traitement apporté au texte en entrée permet une reformulation (selon les données du LLM) de l'entrée, permettant une compréhension et une meilleure recherche dans les documents. La réponse du modèle devient aussi plus concise et sûre.
