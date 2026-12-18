@@ -50,7 +50,7 @@ La réponse du modèle a évolué, dans le bon sens, sa réponse:
 Si vous réalisez le projet en groupe, **une appréciation est donnée à chaque étudiant individuellement**. Les documents indiquent donc une **évaluation individuelle**, même pour un travail de groupe.
 
 Documents sources :
-- **ia-019** — https://github.com/elomedah/repo-metadata/blob/main/knowledge_base.json
+- **ia-019** : https://github.com/elomedah/repo-metadata/blob/main/knowledge_base.json
 
 
 ia-019 https://github.com/elomedah/repo-metadata/blob/main/knowledge_base.json
@@ -74,3 +74,16 @@ Sa réponse est devenu contextualisé par rapport au sujet.
 J'ai pas compris la question.
 
 ### 3.1.3 Séparation data ingestion et interrogation
+
+La base documentaire est statique entre les questions, un seul appel suffit. 
+
+Les deux moteurs de recherche possèdent une interface similaire permettant de les interchanger sans modifier le fonctionnement de l'assistant. Cependant, ils utilisent des algorithmes de classement différents, donc pour une même question, les deux algorithmes peuvent proposer des sorties (réponses) différentes:
+
+| Position | `minsearch` | `sqlitesearch` |
+|---|---|---|
+| 1 |  ia-002 : Modules du parcours IA |  ia-002 : Modules du parcours IA |
+| 2 |  ia-020 : Les trois parcours Agents IA |  ia-020 : Les trois parcours Agents IA |
+| 3 |  ia-023 : Définition d'un agent |  ia-003 : Prérequis des TP |
+| 4 |  ia-025 : Composants d'un agent |  ia-001 : Rôle du dépôt |
+
+Ici, les réponses des rangs 3 et 4 diffèrent.
