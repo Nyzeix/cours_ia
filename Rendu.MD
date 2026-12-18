@@ -1,0 +1,69 @@
+## Auteur: Soubigou Nicolas - M2 LDFS
+
+# 03. Agent IA
+
+## 3.1 RAG
+
+### 3.1.1. Premier rag
+
+#### 2. 
+Rôle:
+- .env
+Permet de définir les clés OpenIA API, et le modèle utilisé.
+- pyproject.toml
+L'ensemble des dépendances du projet.
+- uv.lock
+Défini les paramètres / dépendances de Jupyter.
+
+#### 4. Charger et explorer le dataset
+
+Aucune "answer" n'est retournée vide. Ça ne veut pas dire que toutes les réponses sont correctes.
+
+#### 5. Construire la search
+
+Changer la formulation, ou la langue modifie légèrement les résultats obtenus. La fiche voulue apparait toujours, mais pas dans la même position.
+
+Les résultats: 
+```
+Rank: 3 : ia-023 : Qu’est-ce qu’un agent dans le parcours du dépôt ia ?
+Rank: 4 : ia-025 : Quels composants sont construits pour réaliser l’agent ?
+```
+ne sont pas utiles et ne répondent pas à la question initiale.
+
+
+#### 6. Construire le prompt
+
+Avant toutes choses, selon Claude, voici la manière d'écrire un prompt:
+
+1. Setting the stage: What is your role and what are your objectives? Is there context about your work that Claude should know about?
+2. Defining the task: What action do you want Claude to take? Do you want Claude to write, analyze, build, or something else?
+3. Specifying rules: What's the style or tone you want Claude to use? Are there examples that you can attach to show Claude what you're looking for?
+
+Référence: [Claude Course 1 : Introduction to Project](https://academy.claude.com/courses/claude-101/introduction-to-projects)
+
+Avec un prompt vide: `build_prompt(question, [])`, l'agent ne répond rien.
+
+#### 7. Assembler la pipeline RAG
+
+La réponse du modèle a évolué, dans le bon sens, sa réponse:
+```
+Si vous réalisez le projet en groupe, **une appréciation est donnée à chaque étudiant individuellement**. Les documents indiquent donc une **évaluation individuelle**, même pour un travail de groupe.
+
+Documents sources :
+- **ia-019** — https://github.com/elomedah/repo-metadata/blob/main/knowledge_base.json
+
+
+ia-019 https://github.com/elomedah/repo-metadata/blob/main/knowledge_base.json
+ia-016 https://github.com/elomedah/ia/blob/main/projet/README.md
+ia-018 https://github.com/elomedah/ia/blob/main/projet/README.md
+ia-026 https://github.com/elomedah/ia/blob/main/03-agent-ia/3.2-agents/3.2.3-function-calling.md
+```
+
+Sa réponse est devenu contextualisé par rapport au sujet.
+
+`load_faq_data` permet le chargement des données du documents "knownledges_base.json"
+`build_index`  fait l'entrainement sur les documents chargés.
+`search` fait la recherche des informations dans les fichiers, en prenant la question en entrée.
+`build_prompt` construit le prompt complet fourni en entrée du rag pour la recherche.
+`llm` retounre le model.
+`rag`créé le rag complet.
