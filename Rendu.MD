@@ -67,3 +67,10 @@ Sa réponse est devenu contextualisé par rapport au sujet.
 `build_prompt` construit le prompt complet fourni en entrée du rag pour la recherche.
 `llm` retounre le model.
 `rag`créé le rag complet.
+
+
+### 3.1.2 Créer un RAG helper
+
+J'ai pas compris la question.
+
+### 3.1.3 Séparation data ingestion et interrogation
