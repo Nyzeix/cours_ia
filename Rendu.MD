@@ -80,10 +80,17 @@ La base documentaire est statique entre les questions, un seul appel suffit.
 Les deux moteurs de recherche possèdent une interface similaire permettant de les interchanger sans modifier le fonctionnement de l'assistant. Cependant, ils utilisent des algorithmes de classement différents, donc pour une même question, les deux algorithmes peuvent proposer des sorties (réponses) différentes:
 
 | Position | `minsearch` | `sqlitesearch` |
-|---|---|---|
+|---|---------|-------|
 | 1 |  ia-002 : Modules du parcours IA |  ia-002 : Modules du parcours IA |
 | 2 |  ia-020 : Les trois parcours Agents IA |  ia-020 : Les trois parcours Agents IA |
 | 3 |  ia-023 : Définition d'un agent |  ia-003 : Prérequis des TP |
 | 4 |  ia-025 : Composants d'un agent |  ia-001 : Rôle du dépôt |
 
 Ici, les réponses des rangs 3 et 4 diffèrent.
+
+
+## 3.2 Agents
+
+### 3.2.2 Rag Revision
+
+On s'aperçoit que la recherche avec une faute de frappe (MLflwo au lieu de MLflow), et en anglais ("experiment ttracking") fait que la réponse est vide, rien n'est trouvé.
