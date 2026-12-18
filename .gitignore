@@ -9,3 +9,11 @@ mlartifacts/
 .airflow/
 /instruction.md
 /docs/
+
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.db
+*.db-wal
+*.db-shm
