@@ -119,3 +119,35 @@ J'ai ensuite demandé dans quel cours on pouvait apprendre à faire une pâte à
 Après 3 recherches, l'agent m'indique qu'il n'a trouvé aucun cours sur le sujet.
 
 En reprenant la première question avec `max_iterations=1`, l'agent trouve les deux fiches, mais la boucle s'arrête juste après la recherche (`iteration_limit`). Un deuxième apple permet au modèle de me répondre.
+
+### 3.2.6 Les frameworks
+
+Avec PydanticAI, j'ai gardé la fonction de recherche et le même index que pour le RAG.
+Dans le 3.2.4, je devais gérer moi-même les échanges entre le modèle et la fonction search. Ici, une fois la fonction déclarée avec `@pydantic_assistant.tool`, c'est `run` qui s'en charge.
+
+J'ai posé les mêmes questions aux deux dans [agents-pydantic.ipynb](agents-pydantic.ipynb).
+
+| Question | Méthode | Fiches retrouvées | Liens cités | Appels au LLM | Tokens en entrée | Tokens en sortie |
+|---|---|---|---|---|---|---|
+| MLflow | RAG | ia-013, ia-011 | [Lien 1](https://github.com/elomedah/ia/blob/main/04-mlops/02-track-experiences/README.md), [Lien 2](https://github.com/elomedah/ia/blob/main/04-mlops/README.md) | 1 | 340 | 155 |
+| MLflow | Agent | ia-013, ia-011 | [Lien 1](https://github.com/elomedah/ia/blob/main/04-mlops/02-track-experiences/README.md), [Lien 2](https://github.com/elomedah/ia/blob/main/04-mlops/README.md) | 2 | 506 | 193 |
+| MLflwo | RAG | Aucune | Aucun | 0 | 0 | 0 |
+| MLflwo | Agent | ia-013, ia-023, ia-001, ia-020 | [Lien 1](https://github.com/elomedah/ia/blob/main/04-mlops/02-track-experiences/README.md) | 2 | 707 | 174 |
+| Experiment tracking | RAG | Aucune | Aucun | 0 | 0 | 0 |
+| Experiment tracking | Agent | ia-013, ia-027, ia-034, ia-030 | [Lien 1](https://github.com/elomedah/ia/blob/main/04-mlops/02-track-experiences/README.md) | 3 | 967 | 194 |
+| MLflow et Docker | RAG | ia-013, ia-015, ia-011, ia-026 | [Lien 2](https://github.com/elomedah/ia/blob/main/04-mlops/README.md), [Lien 1](https://github.com/elomedah/ia/blob/main/04-mlops/02-track-experiences/README.md) | 1 | 587 | 382 |
+| MLflow et Docker | Agent | ia-013, ia-015, ia-011, ia-002, ia-016 | [Lien 1](https://github.com/elomedah/ia/blob/main/04-mlops/02-track-experiences/README.md), [Lien 2](https://github.com/elomedah/ia/blob/main/04-mlops/README.md) | 2 | 1320 | 284 |
+| Pâte à crêpes | RAG | ia-021, ia-015, ia-001, ia-027 | [Lien 3](https://github.com/elomedah/ia/blob/main/README.md), [Lien 4](https://github.com/elomedah/ia/blob/main/03-agent-ia/3.1-rag/README.md), [Lien 2](https://github.com/elomedah/ia/blob/main/04-mlops/README.md), [Lien 5](https://github.com/elomedah/ia/blob/main/03-agent-ia/3.2-agents/3.2.3-function-calling.md) | 1 | 631 | 201 |
+| Pâte à crêpes | Agent | ia-001, ia-033, ia-031, ia-023 | [Lien 3](https://github.com/elomedah/ia/blob/main/README.md), [Lien 6](https://github.com/elomedah/ia/blob/main/03-agent-ia/3.3-vector/README.md), [Lien 7](https://github.com/elomedah/ia/blob/main/03-agent-ia/3.2-agents/3.2.1-agents-intro.md) | 2 | 773 | 274 |
+
+Pour « Où apprendre MLflow ? », les deux retrouvent les mêmes fiches et donnent les mêmes liens. Le RAG répond en un seul appel au modèle, contre deux pour l'agent.
+
+J'ai ensuite inversé deux lettres dans MLflow. Cette fois-ci, contrairement au 3.2.4, j'ai enlevé la partie sur Docker.
+Le RAG ne retrouve aucune fiche. Il n'appelle donc pas le modèle, ce qui explique les 0 tokens.
+On retrouve le même problème avec la question en anglais. Dans les deux cas, l'agent retrouve la fiche ia-013 et donne le lien vers le cours sur le suivi des expériences.
+
+Pour MLflow et Docker, les deux réponses renvoient vers les bons cours (ia-013 et ia-015). L'agent retrouve une fiche de plus, mais au final, les deux donnent les mêmes liens.
+
+Pour la pâte à crêpes, les deux retrouvent des fiches et citent des liens. Aucun des liens ne donne de recette. On peut donc avoir des résultats sans qu'ils soient utiles pour répondre à la question.
+
+Ici, je garderais le RAG pour les questions simples. Si la recherche ne donne rien, je tenterais une reformulation avant de relancer la recherche. C'est surtout pour la faute de frappe et la question en anglais que l'agent m'a été utile.
