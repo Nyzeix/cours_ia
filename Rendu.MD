@@ -98,3 +98,24 @@ On s'aperçoit que la recherche avec une faute de frappe (MLflwo au lieu de MLfl
 ### 3.2.3 Function calling
 
 Le traitement apporté au texte en entrée permet une reformulation (selon les données du LLM) de l'entrée, permettant une compréhension et une meilleure recherche dans les documents. La réponse du modèle devient aussi plus concise et sûre.
+
+### 3.2.4 Agentic Loop
+
+J'ai posé la même question au RAG et à l'agent en gardant la faute de frappe dans « Où apprendre MLflwo et le déploiement avec Docker ? ».
+
+| | Recherches | Tokens en entrée | Tokens en sortie |
+|---|---|---|---|
+| RAG | 1 | 607 | 201 |
+| Agent | 1 | 1134 | 205 |
+
+Avec la question complète, le RAG retrouve les deux bonnes fiches malgré la faute de frappe.
+On s'aperçoit que l'agent a corrigé « MLflwo » en « MLflow » dans sa recherche.
+Les deux premières fiches sont les mêmes, seul l'ordre change. Les deux autres ne répondent pas à la question.
+
+Les deux réponses s'appuient bien sur la fiche ia-013 pour le suivi des expériences avec MLflow et sur la fiche ia-015 pour le déploiement avec Docker.
+Ici, l'agent a consommé plus de tokens pour arriver au même résultat.
+
+J'ai ensuite demandé dans quel cours on pouvait apprendre à faire une pâte à crêpes.
+Après 3 recherches, l'agent m'indique qu'il n'a trouvé aucun cours sur le sujet.
+
+En reprenant la première question avec `max_iterations=1`, l'agent trouve les deux fiches, mais la boucle s'arrête juste après la recherche (`iteration_limit`). Un deuxième apple permet au modèle de me répondre.
